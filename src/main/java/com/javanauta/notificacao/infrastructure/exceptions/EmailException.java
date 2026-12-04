@@ -2,11 +2,11 @@ package com.javanauta.notificacao.infrastructure.exceptions;
 
 public class EmailException  extends RuntimeException{
 
-    public EmailException(String mensagem) {
-        super (mensagem);
+    public EmailException(String message) {
+        super (message);
     }
 
-    public EmailException(String mensagem, Throwable throwable) {
-        super(mensagem, throwable);
+    public EmailException(String message, Throwable cause) {
+        super(message, cause);
     }
 }
