@@ -1,6 +1,6 @@
 package com.javanauta.notificacao.business;
 
-import com.javanauta.notificacao.business.dto.TarefasDTO;
+import com.javanauta.notificacao.business.dto.TaskDTO;
 import com.javanauta.notificacao.infrastructure.exceptions.EmailException;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.InternetAddress;
@@ -24,27 +24,27 @@ public class EmailService {
     private final TemplateEngine templateEngine;
 
     @Value("${envio.email.remetente}")
-    public String remetente;
+    public String senderEmail;
 
     @Value("${envio.email.nomeRemetente}")
-    private String nomeRemetente;
+    private String senderName;
 
-    public void enviaEmail(TarefasDTO dto) {
+    public void sendEmail(TaskDTO task) {
         try {
-            MimeMessage mensagem  = javaMailSender.createMimeMessage();
-            MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mensagem, true, StandardCharsets.UTF_8.name());
+            MimeMessage message = javaMailSender.createMimeMessage();
+            MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
 
-            mimeMessageHelper.setFrom(new InternetAddress(remetente, nomeRemetente));
-            mimeMessageHelper.setTo(InternetAddress.parse(dto.getEmailUsuario()));
+            mimeMessageHelper.setFrom(new InternetAddress(senderEmail, senderName));
+            mimeMessageHelper.setTo(InternetAddress.parse(task.getUserEmail()));
             mimeMessageHelper.setSubject("Notificação de Tarefa");
 
             Context context = new Context();
-            context.setVariable("nomeTarefa", dto.getNomeTarefa());
-            context.setVariable("dataEvento", dto.getDataEvento());
-            context.setVariable("descricao", dto.getDescricao());
+            context.setVariable("nomeTarefa", task.getTaskName());
+            context.setVariable("dataEvento", task.getEventAt());
+            context.setVariable("descricao", task.getDescription());
             String template = templateEngine.process("notificacao", context);
             mimeMessageHelper.setText(template, true);
-            javaMailSender.send(mensagem);
+            javaMailSender.send(message);
 
         }catch(MessagingException | UnsupportedEncodingException e ) {
             throw new EmailException("Erro ao enviar o email " , e.getCause());

@@ -1,7 +1,7 @@
 package com.javanauta.notificacao.controller;
 
 import com.javanauta.notificacao.business.EmailService;
-import com.javanauta.notificacao.business.dto.TarefasDTO;
+import com.javanauta.notificacao.business.dto.TaskDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,8 +17,8 @@ public class EmailController {
     private final EmailService emailService;
 
     @PostMapping
-    public ResponseEntity<Void> enviarEmail(@RequestBody TarefasDTO dto){
-        emailService.enviaEmail(dto);
+    public ResponseEntity<Void> sendEmail(@RequestBody TaskDTO task){
+        emailService.sendEmail(task);
         return ResponseEntity.ok().build();
     }
 

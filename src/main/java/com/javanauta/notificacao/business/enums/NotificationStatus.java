@@ -1,6 +1,6 @@
 package com.javanauta.notificacao.business.enums;
 
-public enum StatusNotificacaoEnum {
+public enum NotificationStatus {
 
     PENDENTE, NOTIFICADO, CANCELADO
 }
